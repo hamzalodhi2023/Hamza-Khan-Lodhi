@@ -70,7 +70,29 @@ export const experiences = [
 
 export const projects = [
   {
+    name: "KharchFlow",
+    slug: "kharchflow",
+    tagline: "Full Stack Web Application",
+    status: "Live",
+    description:
+      "A free, offline-first personal finance and expense tracking application with multiple accounts, budgets, recurring transactions, savings goals, bill tracking and analytics — installable as a PWA and usable without a connection.",
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "Supabase",
+      "TanStack Query",
+      "IndexedDB",
+      "PWA",
+    ],
+    liveUrl: "https://kharchflow.vercel.app/",
+    repoUrl: "https://github.com/hamzalodhi2023/KharchFlow",
+    featured: true,
+  },
+  {
     name: "Rozgar Connect",
+    slug: null as string | null,
     tagline: "Web Application (Concept Project)",
     status: "Concept",
     description:

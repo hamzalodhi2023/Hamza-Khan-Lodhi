@@ -7,15 +7,25 @@ import { useActiveSection } from '../lib/useReveal';
 type Props = {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
+  /** Prefix for internal links, e.g. "/" on the project pages. */
+  linkPrefix?: string;
+  /** Disable scroll-spy when the page has no portfolio sections. */
+  enableActiveSection?: boolean;
 };
 
 const ids = navLinks.map((l) => l.href.slice(1));
 
-export default function Navbar({ theme, toggleTheme }: Props) {
+export default function Navbar({
+  theme,
+  toggleTheme,
+  linkPrefix = '',
+  enableActiveSection = true,
+}: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const active = useActiveSection(ids);
+  const activeId = enableActiveSection ? active : '';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -45,7 +55,7 @@ export default function Navbar({ theme, toggleTheme }: Props) {
         aria-label="Main navigation"
         className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
       >
-        <a href="#top" className="group flex items-center gap-2 font-mono text-sm font-bold">
+        <a href={`${linkPrefix}#top`} className="group flex items-center gap-2 font-mono text-sm font-bold">
           <Code2 className="h-5 w-5 text-accent transition-transform duration-300 group-hover:rotate-12" />
           <span className="text-foreground">
             {profile.name.split(' ')[0].toLowerCase()}
@@ -56,11 +66,11 @@ export default function Navbar({ theme, toggleTheme }: Props) {
         {/* Desktop nav — starts at lg so links + buttons never overflow */}
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const isActive = active === link.href.slice(1);
+            const isActive = activeId === link.href.slice(1);
             return (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={`${linkPrefix}${link.href}`}
                   className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     isActive ? 'text-accent' : 'text-muted hover:text-foreground'
                   }`}
@@ -97,7 +107,7 @@ export default function Navbar({ theme, toggleTheme }: Props) {
           </a>
 
           <a
-            href="#contact"
+            href={`${linkPrefix}#contact`}
             className="hidden rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-background transition-transform hover:brightness-110 active:scale-95 md:block"
           >
             Hire me
@@ -124,11 +134,11 @@ export default function Navbar({ theme, toggleTheme }: Props) {
       >
         <ul className="px-5 py-4">
           {navLinks.map((link) => {
-            const isActive = active === link.href.slice(1);
+            const isActive = activeId === link.href.slice(1);
             return (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={`${linkPrefix}${link.href}`}
                   onClick={() => setOpen(false)}
                   className={`flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium transition-colors ${
                     isActive ? 'bg-accent/10 text-accent' : 'text-muted hover:text-foreground'
@@ -153,7 +163,7 @@ export default function Navbar({ theme, toggleTheme }: Props) {
           </li>
           <li className="mt-2">
             <a
-              href="#contact"
+              href={`${linkPrefix}#contact`}
               onClick={() => setOpen(false)}
               className="mt-2 block rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-background"
             >

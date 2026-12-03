@@ -32,6 +32,19 @@ I build modern, responsive full stack web applications with React, Next.js, Node
 - SEO metadata: canonical URL, Open Graph, Twitter cards, Person / WebSite / ProfilePage JSON-LD, `robots.txt` and `sitemap.xml`
 - Accessible navigation: skip link, labelled icons, focus-visible styles and semantic section headings
 - Preloader and custom cursor that respect `prefers-reduced-motion`
+- Dedicated KharchFlow case-study page with its own title, description, canonical URL, Open Graph image, JSON-LD and sitemap entry
+
+## Featured Project — KharchFlow
+
+[![KharchFlow — offline-first personal finance app](public/images/projects/kharchflow-og.png)](https://kharchflow.vercel.app/)
+
+**KharchFlow** is a free, offline-first personal finance and expense tracking application. It covers income and expenses, multiple accounts, budgets, categories, recurring transactions, savings goals, bill tracking, analytics, reports and CSV export, with a responsive interface, multiple themes and 15 languages with RTL support.
+
+The app is built with React 19, TypeScript, Vite, Tailwind CSS v4 and Supabase (Postgres, Auth and Row Level Security), and ships as an installable PWA. Offline writes are kept in a per-user IndexedDB store and replayed through a persistent outbox when the connection returns.
+
+- **Live app:** [kharchflow.vercel.app](https://kharchflow.vercel.app/)
+- **Repository:** [hamzalodhi2023/KharchFlow](https://github.com/hamzalodhi2023/KharchFlow)
+- **Case study:** [hamza-khan-lodhi.vercel.app/projects/kharchflow](https://hamza-khan-lodhi.vercel.app/projects/kharchflow/)
 
 ## Tech Stack
 
@@ -90,6 +103,7 @@ The production output is written to `dist/`, which is what the live Vercel deplo
 │   ├── certificates/                 # Sindh Police certificate (PDF)
 │   ├── icons/                        # Favicons, Apple touch icon, maskable icon
 │   ├── images/                       # Portrait images
+│   ├── images/projects/              # KharchFlow screenshots and social card
 │   ├── cv.pdf                        # Downloadable CV
 │   ├── og-image.png                  # Social preview image (1200×630)
 │   ├── robots.txt
@@ -99,10 +113,13 @@ The production output is written to `dist/`, which is what the live Vercel deplo
 │   ├── components/                   # Page sections and UI (Hero, About, Skills, …)
 │   ├── data/cv.ts                    # Single source of truth for portfolio content
 │   ├── lib/                          # Theme, media-query and scroll-reveal hooks
+│   ├── pages/kharchflow/             # KharchFlow case-study page and entry point
 │   ├── App.tsx                       # Page composition, preloader, 3D scene
 │   ├── index.css                     # Tailwind layers, theme tokens, animations
 │   └── main.tsx                      # React entry point
 ├── index.html                        # Meta tags, JSON-LD, theme bootstrap, noscript fallback
+├── projects/
+│   └── kharchflow/index.html         # Static case-study entry with its own SEO tags
 ├── netlify.toml                      # Redirects, caching and security headers
 ├── tailwind.config.js
 ├── vite.config.ts
