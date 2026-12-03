@@ -18,6 +18,10 @@ import { useIsMobile, usePrefersReducedMotion } from './lib/useMedia';
 // The 3D scene is the heaviest chunk — lazy-load so first paint stays fast.
 const Scene3D = lazy(() => import('./components/Scene3D'));
 
+// The intro overlay belongs to the first visit only: returning to the
+// homepage through client-side navigation should feel instant, not replayed.
+let introPlayed = false;
+
 function Loader() {
   return (
     <div className="absolute inset-0 -z-10 grid-bg opacity-30" aria-hidden="true">
@@ -31,15 +35,17 @@ export default function App() {
   const isMobile = useIsMobile();
   const reducedMotion = usePrefersReducedMotion();
   const [showScene, setShowScene] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !introPlayed);
 
   // Lock scroll while the preloader is visible.
   useEffect(() => {
+    if (!loading) return;
     document.body.classList.add('is-loading');
     return () => document.body.classList.remove('is-loading');
-  }, []);
+  }, [loading]);
 
   const handleLoaded = useCallback(() => {
+    introPlayed = true;
     setLoading(false);
     document.body.classList.remove('is-loading');
   }, []);

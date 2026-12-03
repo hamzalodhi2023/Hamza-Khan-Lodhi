@@ -1,10 +1,4 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import ContactPage from './ContactPage';
 import '../../index.css';
+import { mountApp } from '../../router/Router';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ContactPage />
-  </StrictMode>
-);
+mountApp();
