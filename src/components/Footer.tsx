@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, Heart, Github, Linkedin, Facebook, Instagram, Mail } from 'lucide-react';
-import { profile } from '../data/cv';
+import { navLinks, profile } from '../data/cv';
 
 export default function Footer() {
   const [showTop, setShowTop] = useState(false);
@@ -53,6 +53,18 @@ export default function Footer() {
           <p className="font-mono text-xs text-muted">
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>
+
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="font-mono text-xs text-muted transition-colors hover:text-accent"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <p className="flex items-center gap-1.5 font-mono text-xs text-muted">
             Made with <Heart className="h-3 w-3 fill-accent text-accent" /> in Karachi
           </p>

@@ -6,7 +6,7 @@ const icons = [Brain, Users, SearchCode];
 
 export default function About() {
   return (
-    <Section id="about" label="01. About me" title="Building software that people actually use">
+    <Section id="about" label="01. About me" title="Full stack engineer building software people actually use">
       <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr]">
         <div className="space-y-5">
           {about.paragraphs.map((p, i) => (

@@ -165,7 +165,7 @@ export const certificates = [
     title: "Certificate of Appreciation",
     issuer: "Sindh Police",
     detail: "Complaints Management System (CMS) & Website Development",
-    url: "https://media.licdn.com/dms/image/v2/D4D2DAQFm7PPWLxHwEg/profile-treasury-image-shrink_1280_1280/B4DaFEvI9FGYAg-/0/1792154570876?e=1793440800&v=beta&t=q2waWdV17IuIIPBFSSZ9NKfDCcSuPqLv4BZNDYJj6fg",
+    url: "/certificates/sindh-police-certificate-of-appreciation.pdf",
   },
   {
     title: "Building with the Claude API",

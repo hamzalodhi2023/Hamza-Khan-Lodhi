@@ -4,18 +4,19 @@
   command = "npm run build"
   publish = "dist"
 
-# SPA fallback so unknown paths render the app instead of a hard 404
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
-# Canonical host redirect: force https + apex domain
+# Canonical host redirect: force https + apex domain.
+# Must come before the catch-all, because Netlify applies the first match.
 [[redirects]]
   from = "http://hamza-khan-lodhi.netlify.app/*"
   to = "https://hamza-khan-lodhi.netlify.app/:splat"
   status = 301
   force = true
+
+# SPA fallback so unknown paths render the app instead of a hard 404
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
 
 [[headers]]
   for = "/*"
@@ -48,6 +49,19 @@
   for = "/og-image.png"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# Downloads: resume and certificates open inline and cache for a week
+[[headers]]
+  for = "/cv.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Content-Disposition = "inline"
+
+[[headers]]
+  for = "/certificates/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Content-Disposition = "inline"
 
 # HTML should always be fresh so SEO meta updates propagate
 [[headers]]

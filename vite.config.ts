@@ -6,14 +6,9 @@ export default defineConfig({
   build: {
     target: 'es2018',
     cssCodeSplit: true,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          // Split heavy 3D libs into their own chunk so first paint stays fast
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
-          react: ['react', 'react-dom'],
-        },
-      },
-    },
+    // No manualChunks here: the 3D scene is imported with React.lazy, so Vite
+    // keeps three.js in an async chunk that is fetched only when the scene
+    // mounts. Forcing a manual chunk made React share that 900 kB bundle and
+    // pulled it onto the critical path.
   },
 });

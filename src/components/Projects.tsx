@@ -7,7 +7,7 @@ export default function Projects() {
   const isSingle = projects.length === 1;
 
   return (
-    <Section id="projects" label="04. Projects" title="Things I've built">
+    <Section id="projects" label="04. Projects" title="Full stack projects I've built">
       <div
         className={
           isSingle

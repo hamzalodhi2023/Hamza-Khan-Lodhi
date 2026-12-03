@@ -4,7 +4,7 @@ import { experiences } from '../data/cv';
 
 export default function Experience() {
   return (
-    <Section id="experience" label="03. Experience" title="Where I've been working">
+    <Section id="experience" label="03. Experience" title="Full stack developer experience">
       <div className="relative space-y-8">
         {/* Timeline line */}
         <div className="absolute left-[15px] top-2 hidden h-full w-px bg-gradient-to-b from-accent/50 via-edge to-transparent sm:block" />

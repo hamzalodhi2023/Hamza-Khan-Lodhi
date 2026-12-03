@@ -77,7 +77,7 @@ export default function Hero() {
           </p>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            I build modern, responsive web applications with{' '}
+            I build modern, responsive full stack web applications with{' '}
             <span className="text-foreground">React</span>,{' '}
             <span className="text-foreground">Next.js</span> and{' '}
             <span className="text-foreground">Node.js</span> — focused on clean, maintainable
@@ -132,7 +132,7 @@ export default function Hero() {
               <div className="absolute inset-0 grid-bg opacity-40" aria-hidden="true" />
               <img
                 src={profile.photo}
-                alt={`Portrait of ${profile.name}, Software Engineer based in ${profile.location}`}
+                alt={`Portrait of ${profile.name}, Full Stack Developer based in ${profile.location}`}
                 width={800}
                 height={800}
                 loading="eager"

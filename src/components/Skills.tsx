@@ -3,7 +3,7 @@ import { skillGroups, marqueeSkills } from '../data/cv';
 
 export default function Skills() {
   return (
-    <Section id="skills" label="02. Skills" title="The stack I work with">
+    <Section id="skills" label="02. Skills" title="Full stack skills: React, Next.js &amp; Node.js">
       {/* Marquee strip */}
       <div className="relative mb-10 overflow-hidden rounded-2xl border border-edge/70 bg-surface/50 py-4 backdrop-blur-md">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent" />

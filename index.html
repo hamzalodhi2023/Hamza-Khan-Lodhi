@@ -5,16 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- ============ PRIMARY META ============ -->
-    <title>Hamza Khan Lodhi — Software Engineer | React, Next.js &amp; Node.js Developer in Karachi</title>
+    <title>Hamza Khan Lodhi — Full Stack Developer | React &amp; Node.js</title>
     <meta
       name="description"
-      content="Portfolio of Hamza Khan Lodhi, a Software Engineer in Karachi, Pakistan specializing in React, Next.js, Node.js, TypeScript and MongoDB. Building modern, responsive web applications at Geeks of Kolachi."
+      content="Hamza Khan Lodhi — Full Stack Developer in Karachi building modern web apps with React, Next.js, Node.js and TypeScript. Explore projects, experience and CV."
     />
     <meta name="author" content="Hamza Khan Lodhi" />
-    <meta name="keywords" content="Hamza Khan Lodhi, Software Engineer Karachi, Full Stack Developer Pakistan, React Developer, Next.js Developer, Node.js Developer, TypeScript, MongoDB, Frontend Backend Developer, Geeks of Kolachi" />
+    <meta name="keywords" content="Hamza Khan Lodhi, Hamza Lodhi, Hamza Khan Lodhi Full Stack Developer, Full Stack Developer Portfolio, React Developer, Node.js Developer, Software Engineer Portfolio, React, Next.js, Node.js, TypeScript, MongoDB, MySQL, Karachi, Pakistan" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <script>
+      // Only the portfolio root is a real page. The Netlify SPA fallback serves
+      // this HTML for unknown paths, so mark those as noindex to avoid soft 404s.
+      (function () {
+        var path = window.location.pathname.replace(/\/index\.html$/, '/');
+        if (path !== '/') {
+          var meta = document.createElement('meta');
+          meta.name = 'robots';
+          meta.content = 'noindex, follow';
+          document.head.appendChild(meta);
+        }
+      })();
+    </script>
     <meta name="googlebot" content="index, follow" />
-    <link rel="canonical" href="https://hamza-khan-lodhi.netlify.app/" />
+    <link rel="canonical" href="https://hamza-khan-lodhi.vercel.app/" />
     <meta name="theme-color" content="#080b0e" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f9fa" media="(prefers-color-scheme: light)" />
     <meta name="color-scheme" content="dark light" />
@@ -23,31 +36,31 @@
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Hamza Khan Lodhi Portfolio" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://hamza-khan-lodhi.netlify.app/" />
-    <meta property="og:title" content="Hamza Khan Lodhi — Software Engineer" />
+    <meta property="og:url" content="https://hamza-khan-lodhi.vercel.app/" />
+    <meta property="og:title" content="Hamza Khan Lodhi — Full Stack Developer" />
     <meta
       property="og:description"
-      content="Full Stack Developer in Karachi building modern web apps with React, Next.js, Node.js and TypeScript."
+      content="Full Stack Developer in Karachi building modern web apps with React, Next.js, Node.js and TypeScript. Explore projects, experience and CV."
     />
-    <meta property="og:image" content="https://hamza-khan-lodhi.netlify.app/og-image.png" />
-    <meta property="og:image:secure_url" content="https://hamza-khan-lodhi.netlify.app/og-image.png" />
+    <meta property="og:image" content="https://hamza-khan-lodhi.vercel.app/og-image.png" />
+    <meta property="og:image:secure_url" content="https://hamza-khan-lodhi.vercel.app/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Hamza Khan Lodhi — Software Engineer" />
+    <meta property="og:image:alt" content="Hamza Khan Lodhi — Full Stack Developer portfolio preview" />
     <meta property="profile:first_name" content="Hamza" />
     <meta property="profile:last_name" content="Khan Lodhi" />
     <meta property="profile:username" content="hamzalodhi2023" />
 
     <!-- ============ TWITTER / X ============ -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Hamza Khan Lodhi — Software Engineer" />
+    <meta name="twitter:title" content="Hamza Khan Lodhi — Full Stack Developer" />
     <meta
       name="twitter:description"
-      content="Full Stack Developer in Karachi building modern web apps with React, Next.js, Node.js and TypeScript."
+      content="Full Stack Developer in Karachi building modern web apps with React, Next.js, Node.js and TypeScript. Explore projects, experience and CV."
     />
-    <meta name="twitter:image" content="https://hamza-khan-lodhi.netlify.app/og-image.png" />
-    <meta name="twitter:image:alt" content="Hamza Khan Lodhi — Software Engineer" />
+    <meta name="twitter:image" content="https://hamza-khan-lodhi.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Hamza Khan Lodhi — Full Stack Developer portfolio preview" />
 
     <!-- ============ ICONS ============ -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -80,14 +93,25 @@
       "@graph": [
         {
           "@type": "Person",
-          "@id": "https://hamza-khan-lodhi.netlify.app/#person",
+          "@id": "https://hamza-khan-lodhi.vercel.app/#person",
           "name": "Hamza Khan Lodhi",
+          "alternateName": ["Hamza Lodhi", "Hamza Khan Lodhi Full Stack Developer"],
           "givenName": "Hamza",
           "familyName": "Khan Lodhi",
-          "jobTitle": "Software Engineer",
-          "description": "Software Engineer with hands-on experience designing and building modern web applications using React, Next.js, Node.js and TypeScript.",
-          "url": "https://hamza-khan-lodhi.netlify.app/",
-          "image": "https://hamza-khan-lodhi.netlify.app/og-image.png",
+          "jobTitle": "Full Stack Developer",
+          "description": "Full Stack Developer with hands-on experience designing and building modern web applications using React, Next.js, Node.js and TypeScript.",
+          "url": "https://hamza-khan-lodhi.vercel.app/",
+          "mainEntityOfPage": "https://hamza-khan-lodhi.vercel.app/",
+          "image": "https://hamza-khan-lodhi.vercel.app/images/hamza.jpg",
+          "hasOccupation": {
+            "@type": "Occupation",
+            "name": "Full Stack Developer",
+            "occupationLocation": {
+              "@type": "City",
+              "name": "Karachi"
+            },
+            "skills": "React, Next.js, Node.js, TypeScript, MongoDB, MySQL, REST APIs"
+          },
           "email": "mailto:hamzalodhi2023@gmail.com",
           "telephone": "+92-327-3622257",
           "address": {
@@ -135,31 +159,29 @@
             "Playwright",
             "CI/CD",
             "React Native",
-            "Odoo ERP"
+            "Odoo ERP",
+            "Full Stack Development",
+            "Web Development"
           ],
           "knowsLanguage": ["English", "Urdu"]
         },
         {
           "@type": "WebSite",
-          "@id": "https://hamza-khan-lodhi.netlify.app/#website",
-          "url": "https://hamza-khan-lodhi.netlify.app/",
-          "name": "Hamza Khan Lodhi — Software Engineer",
-          "description": "Portfolio of Hamza Khan Lodhi, Software Engineer specializing in React, Next.js and Node.js.",
+          "@id": "https://hamza-khan-lodhi.vercel.app/#website",
+          "url": "https://hamza-khan-lodhi.vercel.app/",
+          "name": "Hamza Khan Lodhi — Full Stack Developer",
+          "description": "Portfolio of Hamza Khan Lodhi, a Full Stack Developer specializing in React, Next.js, Node.js and TypeScript.",
           "inLanguage": "en",
-          "publisher": { "@id": "https://hamza-khan-lodhi.netlify.app/#person" },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://hamza-khan-lodhi.netlify.app/?s={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
+          "publisher": { "@id": "https://hamza-khan-lodhi.vercel.app/#person" }
         },
         {
           "@type": "ProfilePage",
-          "@id": "https://hamza-khan-lodhi.netlify.app/#profilepage",
-          "url": "https://hamza-khan-lodhi.netlify.app/",
-          "name": "Hamza Khan Lodhi — Software Engineer",
-          "isPartOf": { "@id": "https://hamza-khan-lodhi.netlify.app/#website" },
-          "mainEntity": { "@id": "https://hamza-khan-lodhi.netlify.app/#person" }
+          "@id": "https://hamza-khan-lodhi.vercel.app/#profilepage",
+          "url": "https://hamza-khan-lodhi.vercel.app/",
+          "name": "Hamza Khan Lodhi — Full Stack Developer",
+          "dateModified": "2026-12-03",
+          "isPartOf": { "@id": "https://hamza-khan-lodhi.vercel.app/#website" },
+          "mainEntity": { "@id": "https://hamza-khan-lodhi.vercel.app/#person" }
         }
       ]
     }
@@ -179,6 +201,32 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 720px; margin: 0 auto; padding: 48px 20px; font-family: Inter, system-ui, sans-serif; color: #e2ecf0; background: #080b0e; min-height: 100vh;">
+        <h1 style="font-size: 2rem; line-height: 1.2;">Hamza Khan Lodhi — Full Stack Developer</h1>
+        <p style="color: #9aaab6; line-height: 1.7;">
+          Full Stack Developer based in Karachi, Pakistan, building modern, responsive web applications
+          with React, Next.js, Node.js, TypeScript, MongoDB and MySQL. Currently a Full Stack Developer
+          Intern at Geeks of Kolachi.
+        </p>
+        <h2 style="font-size: 1.25rem; margin-top: 32px;">Portfolio sections</h2>
+        <ul style="line-height: 2; padding-left: 20px;">
+          <li><a style="color: #34d399;" href="#about">About Hamza Khan Lodhi</a></li>
+          <li><a style="color: #34d399;" href="#skills">Skills — React, Next.js, Node.js, TypeScript</a></li>
+          <li><a style="color: #34d399;" href="#experience">Experience at Geeks of Kolachi</a></li>
+          <li><a style="color: #34d399;" href="#projects">Projects</a></li>
+          <li><a style="color: #34d399;" href="#credentials">Education, courses &amp; certifications</a></li>
+          <li><a style="color: #34d399;" href="#contact">Contact</a></li>
+        </ul>
+        <p style="margin-top: 32px; line-height: 1.7;">
+          Email: <a style="color: #34d399;" href="mailto:hamzalodhi2023@gmail.com">hamzalodhi2023@gmail.com</a><br />
+          GitHub: <a style="color: #34d399;" href="https://github.com/hamzalodhi2023">github.com/hamzalodhi2023</a><br />
+          LinkedIn: <a style="color: #34d399;" href="https://www.linkedin.com/in/hamzakhanlodhi/">linkedin.com/in/hamzakhanlodhi</a><br />
+          Resume: <a style="color: #34d399;" href="/cv.pdf">Download CV (PDF)</a>
+        </p>
+        <p style="color: #9aaab6;">This portfolio uses JavaScript for the full interactive experience.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

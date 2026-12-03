@@ -74,6 +74,7 @@ export default function Credentials() {
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${c.title} — ${c.issuer} (opens in a new tab)`}
                       className="group flex items-center gap-3 rounded-xl border border-edge/60 bg-card/60 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md hover:shadow-accent/5"
                     >
                       {inner}
