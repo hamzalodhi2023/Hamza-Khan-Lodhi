@@ -1,12 +1,14 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import Credentials from './components/Credentials';
-import Contact from './components/Contact';
+import {
+  AboutPreview,
+  ContactPreview,
+  CredentialsPreview,
+  ExperiencePreview,
+  ProjectsPreview,
+  SkillsPreview,
+} from './components/home/Previews';
 import Footer from './components/Footer';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
@@ -87,19 +89,20 @@ export default function App() {
         <Loader />
       )}
 
-      {loading && <Preloader onDone={handleLoaded} />}
+      {/* The intro overlay is client-only so prerendered HTML is never covered. */}
+      {loading && typeof window !== 'undefined' && <Preloader onDone={handleLoaded} />}
       <CustomCursor />
 
-      <Navbar theme={theme} toggleTheme={toggle} />
+      <Navbar theme={theme} toggleTheme={toggle} path="/" />
 
       <main id="main-content">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Credentials />
-        <Contact />
+        <AboutPreview />
+        <SkillsPreview />
+        <ExperiencePreview />
+        <ProjectsPreview />
+        <CredentialsPreview />
+        <ContactPreview />
       </main>
 
       <Footer />

@@ -1,6 +1,6 @@
 export const profile = {
   name: "Hamza Khan Lodhi",
-  role: "Software Engineer",
+  role: "Full Stack Developer",
   location: "Karachi, Pakistan",
   phone: "+92 327 3622257",
   phoneHref: "tel:+923273622257",
@@ -11,7 +11,7 @@ export const profile = {
   github: "https://github.com/hamzalodhi2023",
   facebook: "https://www.facebook.com/HamzaKhanLodhi2023/",
   instagram: "https://www.instagram.com/hamzakhanlodhi2025/",
-  portfolio: "https://hamza-khan-lodhi.netlify.app/",
+  portfolio: "https://hamza-khan-lodhi.vercel.app/",
   githubHandle: "hamzalodhi2023",
   linkedinHandle: "hamzakhanlodhi",
   facebookHandle: "HamzaKhanLodhi2023",
@@ -21,10 +21,10 @@ export const profile = {
 };
 
 export const about = {
-  headline: "Software Engineer",
+  headline: "Full Stack Developer",
   paragraphs: [
-    "Software Engineer with hands-on technical experience in designing and building modern web applications.",
-    "Currently working as a Software Engineer Intern at Geeks of Kolachi, working across frontend and backend technologies including Odoo, JavaScript, TypeScript, React, Next.js, Node.js, MongoDB & MySQL.",
+    "Full Stack Developer with hands-on technical experience in designing and building modern web applications.",
+    "Currently working as a Full Stack Developer Intern at Geeks of Kolachi, working across frontend and backend technologies including Odoo, JavaScript, TypeScript, React, Next.js, Node.js, MongoDB & MySQL.",
     "Pragmatic problem solver focused on writing maintainable code, adopting modern engineering practices, and continuously building software engineering skills in collaborative team environments.",
   ],
   competencies: [
@@ -250,10 +250,10 @@ export const interests = [
 ];
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Credentials", href: "#credentials" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Skills", href: "/skills" },
+  { label: "Experience", href: "/experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Credentials", href: "/credentials" },
+  { label: "Contact", href: "/contact" },
 ];

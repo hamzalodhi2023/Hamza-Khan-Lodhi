@@ -164,12 +164,7 @@ export default function KharchFlowPage() {
       />
 
       <CustomCursor />
-      <Navbar
-        theme={theme}
-        toggleTheme={toggle}
-        linkPrefix="/"
-        enableActiveSection={false}
-      />
+      <Navbar theme={theme} toggleTheme={toggle} path="/projects/kharchflow" />
 
       <main id="main-content">
         {/* Hero */}
@@ -185,7 +180,7 @@ export default function KharchFlowPage() {
                   </li>
                   <li aria-hidden="true">/</li>
                   <li>
-                    <a href="/#projects" className="transition-colors hover:text-accent">
+                    <a href="/projects" className="transition-colors hover:text-accent">
                       Projects
                     </a>
                   </li>
@@ -237,7 +232,7 @@ export default function KharchFlowPage() {
                   Source code
                 </a>
                 <a
-                  href="/#projects"
+                  href="/projects"
                   className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold text-muted transition-colors hover:text-accent"
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -591,7 +586,7 @@ export default function KharchFlowPage() {
 
           <div className="mt-8">
             <a
-              href="/#projects"
+              href="/projects"
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:underline"
             >
               <ArrowRight className="h-4 w-4 rotate-180" />
@@ -601,7 +596,7 @@ export default function KharchFlowPage() {
         </Section>
       </main>
 
-      <Footer linkPrefix="/" />
+      <Footer />
     </div>
   );
 }

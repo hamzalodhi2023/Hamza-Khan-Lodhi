@@ -1,0 +1,76 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/experience",
+      "destination": "/experience/index.html"
+    },
+    {
+      "source": "/skills",
+      "destination": "/skills/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/index.html"
+    },
+    {
+      "source": "/credentials",
+      "destination": "/credentials/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/projects/kharchflow",
+      "destination": "/projects/kharchflow/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/experience/index.html",
+      "destination": "/experience",
+      "permanent": true
+    },
+    {
+      "source": "/skills/index.html",
+      "destination": "/skills",
+      "permanent": true
+    },
+    {
+      "source": "/projects/index.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/credentials/index.html",
+      "destination": "/credentials",
+      "permanent": true
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/projects/kharchflow/index.html",
+      "destination": "/projects/kharchflow",
+      "permanent": true
+    }
+  ]
+}

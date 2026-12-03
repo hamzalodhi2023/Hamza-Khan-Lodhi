@@ -1,6 +1,23 @@
 import Section from './Section';
 import { skillGroups, marqueeSkills } from '../data/cv';
 
+const SKILL_NOTES: Record<string, string> = {
+  Languages:
+    'JavaScript (ES6+) and TypeScript are the base for both the frontend and backend work I do, including typed API contracts and shared Zod schemas.',
+  Frontend:
+    'React and Next.js for application interfaces, with Tailwind CSS for layout and styling, TanStack Query for server state and Redux Toolkit where global client state is needed.',
+  Backend:
+    'Node.js and Express for REST APIs, Prisma and Drizzle ORM for data access, Zod for validation and Hybrid Auth for authentication flows.',
+  Databases:
+    'MongoDB and MySQL for application data, from document models to relational schemas used by full stack projects.',
+  'Testing & CI/CD':
+    'Playwright for end-to-end browser tests, with GitHub Actions and CI/CD pipeline concepts for automated checks.',
+  'Tools & Mobile':
+    'Daily work with Git and GitHub, VS Code and Cursor, plus React Native and Expo for mobile experiments and Odoo ERP for business applications.',
+  'Operating Systems':
+    'Development on both Windows and Linux environments.',
+};
+
 export default function Skills() {
   return (
     <Section id="skills" label="02. Skills" title="Full stack skills: React, Next.js &amp; Node.js">
@@ -32,6 +49,9 @@ export default function Skills() {
                 {String(group.skills.length).padStart(2, '0')}
               </span>
             </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              {SKILL_NOTES[group.category]}
+            </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {group.skills.map((s) => (
                 <span

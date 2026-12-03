@@ -84,7 +84,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         </div>
 
         <p className="preloader__name">Hamza Khan Lodhi</p>
-        <p className="preloader__role">Software Engineer</p>
+        <p className="preloader__role">Full Stack Developer</p>
 
         <div className="preloader__bar" aria-hidden="true">
           <div className="preloader__fill" style={{ width: `${progress}%` }} />

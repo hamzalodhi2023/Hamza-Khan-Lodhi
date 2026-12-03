@@ -2,30 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Sun, Moon, Code2 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import { navLinks, profile } from '../data/cv';
-import { useActiveSection } from '../lib/useReveal';
 
 type Props = {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
-  /** Prefix for internal links, e.g. "/" on the project pages. */
-  linkPrefix?: string;
-  /** Disable scroll-spy when the page has no portfolio sections. */
-  enableActiveSection?: boolean;
+  /** Current page path, e.g. "/about". Passed explicitly so SSR and CSR agree. */
+  path?: string;
 };
 
-const ids = navLinks.map((l) => l.href.slice(1));
-
-export default function Navbar({
-  theme,
-  toggleTheme,
-  linkPrefix = '',
-  enableActiveSection = true,
-}: Props) {
+export default function Navbar({ theme, toggleTheme, path = '/' }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const active = useActiveSection(ids);
-  const activeId = enableActiveSection ? active : '';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,6 +30,9 @@ export default function Navbar({
     };
   }, [open]);
 
+  const isActive = (href: string) =>
+    path === href || (href !== '/' && path.startsWith(`${href}/`));
+
   return (
     <header
       role="banner"
@@ -55,7 +46,7 @@ export default function Navbar({
         aria-label="Main navigation"
         className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
       >
-        <a href={`${linkPrefix}#top`} className="group flex items-center gap-2 font-mono text-sm font-bold">
+        <a href="/" className="group flex items-center gap-2 font-mono text-sm font-bold">
           <Code2 className="h-5 w-5 text-accent transition-transform duration-300 group-hover:rotate-12" />
           <span className="text-foreground">
             {profile.name.split(' ')[0].toLowerCase()}
@@ -66,19 +57,20 @@ export default function Navbar({
         {/* Desktop nav — starts at lg so links + buttons never overflow */}
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const isActive = activeId === link.href.slice(1);
+            const active = isActive(link.href);
             return (
               <li key={link.href}>
                 <a
-                  href={`${linkPrefix}${link.href}`}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
                   className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive ? 'text-accent' : 'text-muted hover:text-foreground'
+                    active ? 'text-accent' : 'text-muted hover:text-foreground'
                   }`}
                 >
                   {link.label}
                   <span
                     className={`absolute inset-x-3 -bottom-0.5 h-px bg-accent transition-transform duration-300 ${
-                      isActive ? 'scale-x-100' : 'scale-x-0'
+                      active ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
                 </a>
@@ -107,7 +99,7 @@ export default function Navbar({
           </a>
 
           <a
-            href={`${linkPrefix}#contact`}
+            href="/contact"
             className="hidden rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-background transition-transform hover:brightness-110 active:scale-95 md:block"
           >
             Hire me
@@ -134,18 +126,19 @@ export default function Navbar({
       >
         <ul className="px-5 py-4">
           {navLinks.map((link) => {
-            const isActive = activeId === link.href.slice(1);
+            const active = isActive(link.href);
             return (
               <li key={link.href}>
                 <a
-                  href={`${linkPrefix}${link.href}`}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => setOpen(false)}
                   className={`flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium transition-colors ${
-                    isActive ? 'bg-accent/10 text-accent' : 'text-muted hover:text-foreground'
+                    active ? 'bg-accent/10 text-accent' : 'text-muted hover:text-foreground'
                   }`}
                 >
                   {link.label}
-                  <span className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-accent' : 'bg-transparent'}`} />
+                  <span className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-accent' : 'bg-transparent'}`} />
                 </a>
               </li>
             );
@@ -163,7 +156,7 @@ export default function Navbar({
           </li>
           <li className="mt-2">
             <a
-              href={`${linkPrefix}#contact`}
+              href="/contact"
               onClick={() => setOpen(false)}
               className="mt-2 block rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-background"
             >

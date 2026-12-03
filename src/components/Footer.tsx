@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUp, Heart, Github, Linkedin, Facebook, Instagram, Mail } from 'lucide-react';
 import { navLinks, profile } from '../data/cv';
 
-export default function Footer({ linkPrefix = '' }: { linkPrefix?: string }) {
+export default function Footer() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ export default function Footer({ linkPrefix = '' }: { linkPrefix?: string }) {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={`${linkPrefix}${link.href}`}
+                href={link.href}
                 className="font-mono text-xs text-muted transition-colors hover:text-accent"
               >
                 {link.label}
