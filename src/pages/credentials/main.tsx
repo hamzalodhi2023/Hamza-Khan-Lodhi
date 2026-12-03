@@ -1,4 +1,5 @@
+import CredentialsPage from './CredentialsPage';
 import '../../index.css';
 import { mountApp } from '../../router/Router';
 
-mountApp();
+mountApp({ path: '/credentials', Component: CredentialsPage });

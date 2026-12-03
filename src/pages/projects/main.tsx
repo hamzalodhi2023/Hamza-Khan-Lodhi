@@ -1,4 +1,5 @@
+import ProjectsPage from './ProjectsPage';
 import '../../index.css';
 import { mountApp } from '../../router/Router';
 
-mountApp();
+mountApp({ path: '/projects', Component: ProjectsPage });

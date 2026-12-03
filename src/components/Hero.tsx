@@ -130,16 +130,28 @@ export default function Hero() {
             <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-accent/30 via-accent2/20 to-transparent blur-2xl" />
             <div className="relative h-56 w-56 overflow-hidden rounded-full border border-edge/70 bg-surface/50 backdrop-blur-md sm:h-72 sm:w-72 md:h-80 md:w-80">
               <div className="absolute inset-0 grid-bg opacity-40" aria-hidden="true" />
-              <img
-                src={profile.photo}
-                alt={`Portrait of ${profile.name}, Full Stack Developer based in ${profile.location}`}
-                width={800}
-                height={800}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="relative h-full w-full object-cover object-top"
-              />
+              <picture className="relative block h-full w-full">
+                <source
+                  type="image/avif"
+                  srcSet="/images/hamza-400.avif 400w, /images/hamza-800.avif 800w"
+                  sizes="(min-width: 768px) 320px, (min-width: 640px) 288px, 224px"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/images/hamza-400.webp 400w, /images/hamza-800.webp 800w"
+                  sizes="(min-width: 768px) 320px, (min-width: 640px) 288px, 224px"
+                />
+                <img
+                  src={profile.photo}
+                  alt={`Portrait of ${profile.name}, Full Stack Developer based in ${profile.location}`}
+                  width={800}
+                  height={800}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="relative h-full w-full object-cover object-top"
+                />
+              </picture>
               <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-accent/25" />
             </div>
 

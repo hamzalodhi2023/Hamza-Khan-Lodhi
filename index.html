@@ -71,18 +71,16 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- ============ PERFORMANCE ============ -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="preload"
       as="image"
-      href="/images/hamza.jpg"
+      type="image/avif"
+      href="/images/hamza-800.avif"
+      imagesrcset="/images/hamza-400.avif 400w, /images/hamza-800.avif 800w"
+      imagesizes="(min-width: 768px) 320px, (min-width: 640px) 288px, 224px"
       fetchpriority="high"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
     />
 
     <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->

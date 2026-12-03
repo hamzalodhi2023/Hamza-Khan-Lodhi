@@ -1,4 +1,5 @@
+import KharchFlowPage from './KharchFlowPage';
 import '../../index.css';
 import { mountApp } from '../../router/Router';
 
-mountApp();
+mountApp({ path: '/projects/kharchflow', Component: KharchFlowPage });

@@ -50,19 +50,30 @@ export default function App() {
     document.body.classList.remove('is-loading');
   }, []);
 
-  // Mount the 3D scene after the main content has painted.
+  // Load the 3D scene only once the intro is over and the browser is idle.
+  // three.js is ~220 KiB of JavaScript: it must not compete with the LCP image,
+  // the fonts or the first render for bandwidth and main-thread time.
   useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      const t = setTimeout(() => setShowScene(true), 60);
-      // store timeout id for cleanup via closure
-      (window as unknown as { __sceneTimer?: number }).__sceneTimer = t;
-    });
-    return () => {
-      cancelAnimationFrame(raf);
-      const t = (window as unknown as { __sceneTimer?: number }).__sceneTimer;
-      if (t) clearTimeout(t);
+    if (loading) return;
+
+    let timer = 0;
+    let idleHandle = 0;
+
+    const start = () => {
+      timer = window.setTimeout(() => setShowScene(true), 0);
     };
-  }, []);
+
+    if (typeof window.requestIdleCallback === 'function') {
+      idleHandle = window.requestIdleCallback(start, { timeout: 2000 });
+    } else {
+      timer = window.setTimeout(start, 300);
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleHandle);
+    };
+  }, [loading]);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">

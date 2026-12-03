@@ -1,4 +1,5 @@
+import ExperiencePage from './ExperiencePage';
 import '../../index.css';
 import { mountApp } from '../../router/Router';
 
-mountApp();
+mountApp({ path: '/experience', Component: ExperiencePage });
