@@ -53,40 +53,40 @@ export function AboutPreview() {
           </div>
         </div>
 
-        <dl className="grid gap-4 rounded-2xl border border-edge/70 bg-card/70 p-6 backdrop-blur-md">
-          <div className="flex items-start gap-3">
+        <ul className="grid gap-4 rounded-2xl border border-edge/70 bg-card/70 p-6 backdrop-blur-md">
+          <li className="flex items-start gap-3">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Based in</dt>
-              <dd className="mt-1 text-sm font-medium text-foreground">{profile.location}</dd>
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-muted">Based in</span>
+              <span className="mt-1 block text-sm font-medium text-foreground">{profile.location}</span>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
+          </li>
+          <li className="flex items-start gap-3">
             <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Currently</dt>
-              <dd className="mt-1 text-sm font-medium text-foreground">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-muted">Currently</span>
+              <span className="mt-1 block text-sm font-medium text-foreground">
                 {currentRole.role} · {currentRole.company}
-              </dd>
+              </span>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
+          </li>
+          <li className="flex items-start gap-3">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Focus</dt>
-              <dd className="mt-1 text-sm font-medium text-foreground">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-muted">Focus</span>
+              <span className="mt-1 block text-sm font-medium text-foreground">
                 Full stack web applications, REST APIs and responsive UI
-              </dd>
+              </span>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
+          </li>
+          <li className="flex items-start gap-3">
             <Github className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Availability</dt>
-              <dd className="mt-1 text-sm font-medium text-foreground">{profile.availability}</dd>
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-muted">Availability</span>
+              <span className="mt-1 block text-sm font-medium text-foreground">{profile.availability}</span>
             </div>
-          </div>
-        </dl>
+          </li>
+        </ul>
       </div>
     </Section>
   );

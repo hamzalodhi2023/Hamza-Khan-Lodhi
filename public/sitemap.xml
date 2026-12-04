@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://hamza-khan-lodhi.vercel.app/skills</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -49,8 +49,18 @@
   </url>
   <url>
     <loc>https://hamza-khan-lodhi.vercel.app/projects/kharchflow</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hamza-khan-lodhi.vercel.app/images/projects/kharchflow-desktop.webp</image:loc>
+      <image:title>KharchFlow — offline-first personal finance app by Hamza Khan Lodhi</image:title>
+      <image:caption>KharchFlow landing page with the dashboard preview, built by Hamza Khan Lodhi</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hamza-khan-lodhi.vercel.app/images/projects/kharchflow-features.webp</image:loc>
+      <image:title>KharchFlow feature overview</image:title>
+      <image:caption>Accounts, budgets, analytics, transfers, categories and CSV export in KharchFlow</image:caption>
+    </image:image>
   </url>
 </urlset>

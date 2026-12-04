@@ -142,7 +142,7 @@ export const skillGroups = [
   },
   {
     category: "Databases",
-    skills: ["MongoDB", "MySQL"],
+    skills: ["MongoDB", "MySQL", "PostgreSQL", "Supabase"],
   },
   {
     category: "Testing & CI/CD",

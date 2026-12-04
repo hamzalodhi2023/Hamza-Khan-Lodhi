@@ -77,7 +77,7 @@ export default function Hero() {
           </p>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            I build modern, responsive full stack web applications with{' '}
+            I&apos;m a Full Stack Developer building modern, responsive web applications with{' '}
             <span className="text-foreground">React</span>,{' '}
             <span className="text-foreground">Next.js</span> and{' '}
             <span className="text-foreground">Node.js</span> — focused on clean, maintainable
