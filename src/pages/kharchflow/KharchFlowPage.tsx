@@ -21,6 +21,11 @@ import CustomCursor from '../../components/CustomCursor';
 import Section from '../../components/Section';
 import { useTheme } from '../../lib/useTheme';
 
+// React 18 does not forward the camelCase `fetchPriority` prop (it warns and
+// drops it). Spreading the lowercase attribute keeps fetchpriority="high" in
+// the rendered HTML, matching the preload hint in projects/kharchflow/index.html.
+const imgPriority = { fetchpriority: 'high' };
+
 const FEATURE_GROUPS = [
   {
     title: 'Track every movement',
@@ -278,7 +283,7 @@ export default function KharchFlowPage() {
                 height={837}
                 loading="eager"
                 decoding="async"
-                fetchPriority="high"
+                {...imgPriority}
                 className="relative w-full rounded-2xl border border-edge/70 bg-surface/60 object-cover object-top shadow-2xl shadow-black/30"
               />
               <figcaption className="mt-3 text-center font-mono text-[11px] text-muted">

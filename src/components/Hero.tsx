@@ -4,6 +4,13 @@ import { profile } from '../data/cv';
 
 const ROLES = ['Full Stack Developer', 'React Engineer', 'Node.js Developer', 'Software Engineer'];
 
+/**
+ * React 18 warns on the camelCase `fetchPriority` DOM prop and does not forward
+ * it. Spreading the lowercase attribute renders it as-is, so the browser still
+ * gets fetchpriority="high" (the preload link in index.html matches it too).
+ */
+const imgPriority = { fetchpriority: 'high' };
+
 function useTypewriter(words: string[], speed = 90, pause = 1400) {
   const [text, setText] = useState('');
   const [wordIndex, setWordIndex] = useState(0);
@@ -148,7 +155,7 @@ export default function Hero() {
                   height={800}
                   loading="eager"
                   decoding="async"
-                  fetchPriority="high"
+                  {...imgPriority}
                   className="relative h-full w-full object-cover object-top"
                 />
               </picture>
