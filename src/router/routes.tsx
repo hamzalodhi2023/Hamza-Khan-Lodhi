@@ -19,6 +19,7 @@ export const routeLoaders: Record<string, () => Promise<PageModule>> = {
   '/credentials': () => import('../pages/credentials/CredentialsPage'),
   '/contact': () => import('../pages/contact/ContactPage'),
   '/projects/kharchflow': () => import('../pages/kharchflow/KharchFlowPage'),
+  '/projects/pingoryx': () => import('../pages/pingoryx/PingoryxPage'),
 };
 
 const prefetched = new Set<string>();

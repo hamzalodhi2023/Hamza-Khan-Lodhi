@@ -32,9 +32,22 @@ export default function Projects() {
 
             <div className="flex flex-1 flex-col p-6">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-xl font-bold text-foreground">
-                  {project.name}
-                </h3>
+                <div className="flex items-center gap-2.5">
+                  {project.logo && (
+                    <img
+                      src={project.logo}
+                      alt=""
+                      width={24}
+                      height={24}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-6 w-6 shrink-0 rounded-md"
+                    />
+                  )}
+                  <h3 className="font-display text-xl font-bold text-foreground">
+                    {project.name}
+                  </h3>
+                </div>
                 <span className="flex shrink-0 items-center gap-1 rounded-full border border-edge/60 bg-surface/60 px-2.5 py-1 text-[11px] font-medium text-muted">
                   {project.featured && <Sparkles className="h-3 w-3 text-accent" />}
                   {project.status}

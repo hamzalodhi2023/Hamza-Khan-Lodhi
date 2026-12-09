@@ -8,6 +8,7 @@ import ProjectsPage from '../pages/projects/ProjectsPage';
 import CredentialsPage from '../pages/credentials/CredentialsPage';
 import ContactPage from '../pages/contact/ContactPage';
 import KharchFlowPage from '../pages/kharchflow/KharchFlowPage';
+import PingoryxPage from '../pages/pingoryx/PingoryxPage';
 
 const pages: Record<string, () => ReactElement> = {
   '/': () => <App />,
@@ -18,6 +19,7 @@ const pages: Record<string, () => ReactElement> = {
   '/credentials': () => <CredentialsPage />,
   '/contact': () => <ContactPage />,
   '/projects/kharchflow': () => <KharchFlowPage />,
+  '/projects/pingoryx': () => <PingoryxPage />,
 };
 
 export function renderRoute(route: string): string {

@@ -70,6 +70,28 @@ export const experiences = [
 
 export const projects = [
   {
+    name: "Pingoryx",
+    slug: "pingoryx",
+    tagline: "Full Stack SaaS · Uptime & API Monitoring",
+    status: "Live",
+    description:
+      "A multi-tenant uptime and API monitoring platform. Scheduled server-side checks record real status codes, latency and failures, open one incident after two failed checks, alert the team by webhook or email, and publish read-only status pages.",
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "Clerk",
+      "Supabase",
+      "PostgreSQL",
+      "Edge Functions",
+    ],
+    liveUrl: "https://pingoryx.vercel.app",
+    repoUrl: "https://github.com/hamzalodhi2023/Pingoryx",
+    logo: "/images/projects/pingoryx-logo.svg",
+    featured: true,
+  },
+  {
     name: "KharchFlow",
     slug: "kharchflow",
     tagline: "Full Stack Web Application",
@@ -88,6 +110,7 @@ export const projects = [
     ],
     liveUrl: "https://kharchflow.vercel.app/",
     repoUrl: "https://github.com/hamzalodhi2023/KharchFlow",
+    logo: null as string | null,
     featured: true,
   },
   {
@@ -107,6 +130,7 @@ export const projects = [
     ],
     liveUrl: null as string | null,
     repoUrl: "https://github.com/hamzalodhi2023",
+    logo: null as string | null,
     featured: true,
   },
 ];

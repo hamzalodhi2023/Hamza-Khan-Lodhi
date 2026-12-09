@@ -10,6 +10,7 @@ const CLEAN_ROUTES = [
   '/credentials',
   '/contact',
   '/projects/kharchflow',
+  '/projects/pingoryx',
 ];
 
 const cleanRouteMiddleware: Connect.NextHandleFunction = (req, res, next) => {
@@ -61,6 +62,7 @@ export default defineConfig({
         credentials: 'credentials/index.html',
         contact: 'contact/index.html',
         kharchflow: 'projects/kharchflow/index.html',
+        pingoryx: 'projects/pingoryx/index.html',
       },
     },
     // No manualChunks here: the 3D scene is imported with React.lazy, so Vite

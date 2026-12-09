@@ -32,7 +32,19 @@ I build modern, responsive full stack web applications with React, Next.js, Node
 - SEO metadata: canonical URL, Open Graph, Twitter cards, Person / WebSite / ProfilePage JSON-LD, `robots.txt` and `sitemap.xml`
 - Accessible navigation: skip link, labelled icons, focus-visible styles and semantic section headings
 - Preloader and custom cursor that respect `prefers-reduced-motion`
-- Dedicated KharchFlow case-study page with its own title, description, canonical URL, Open Graph image, JSON-LD and sitemap entry
+- Dedicated KharchFlow and Pingoryx case-study pages, each with its own title, description, canonical URL, Open Graph image, JSON-LD and sitemap entry
+
+## Featured Project — Pingoryx
+
+[![Pingoryx — uptime and API monitoring](public/images/projects/pingoryx-og.png)](https://pingoryx.vercel.app)
+
+**Pingoryx** is a multi-tenant uptime and API monitoring SaaS. A scheduled Supabase Edge Function checks HTTP endpoints, records the real status code, latency and outcome, opens one incident after two failed checks, resolves it after two successes, and queues email or webhook alerts. The dashboard covers monitors, incidents, analytics and check history, and each workspace can publish a read-only status page.
+
+The app is built with React 19, TypeScript, Vite, Tailwind CSS v4 and Clerk on the client, Supabase PostgreSQL with Row Level Security for data, and Deno Edge Functions scheduled by pg_cron for monitoring.
+
+- **Live app:** [pingoryx.vercel.app](https://pingoryx.vercel.app)
+- **Repository:** [hamzalodhi2023/Pingoryx](https://github.com/hamzalodhi2023/Pingoryx)
+- **Case study:** [hamza-khan-lodhi.vercel.app/projects/pingoryx](https://hamza-khan-lodhi.vercel.app/projects/pingoryx)
 
 ## Featured Project — KharchFlow
 
@@ -103,7 +115,7 @@ The production output is written to `dist/`, which is what the live Vercel deplo
 │   ├── certificates/                 # Sindh Police certificate (PDF)
 │   ├── icons/                        # Favicons, Apple touch icon, maskable icon
 │   ├── images/                       # Portrait images
-│   ├── images/projects/              # KharchFlow screenshots and social card
+│   ├── images/projects/              # Project screenshots, logos and social cards
 │   ├── cv.pdf                        # Downloadable CV
 │   ├── og-image.png                  # Social preview image (1200×630)
 │   ├── robots.txt
@@ -114,12 +126,14 @@ The production output is written to `dist/`, which is what the live Vercel deplo
 │   ├── data/cv.ts                    # Single source of truth for portfolio content
 │   ├── lib/                          # Theme, media-query and scroll-reveal hooks
 │   ├── pages/kharchflow/             # KharchFlow case-study page and entry point
+│   ├── pages/pingoryx/               # Pingoryx case-study page and entry point
 │   ├── App.tsx                       # Page composition, preloader, 3D scene
 │   ├── index.css                     # Tailwind layers, theme tokens, animations
 │   └── main.tsx                      # React entry point
 ├── index.html                        # Meta tags, JSON-LD, theme bootstrap, noscript fallback
 ├── projects/
-│   └── kharchflow/index.html         # Static case-study entry with its own SEO tags
+│   ├── kharchflow/index.html         # Static case-study entry with its own SEO tags
+│   └── pingoryx/index.html           # Static case-study entry with its own SEO tags
 ├── netlify.toml                      # Redirects, caching and security headers
 ├── tailwind.config.js
 ├── vite.config.ts

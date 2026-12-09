@@ -11,6 +11,7 @@ const routes = {
   '/credentials': 'credentials/index.html',
   '/contact': 'contact/index.html',
   '/projects/kharchflow': 'projects/kharchflow/index.html',
+  '/projects/pingoryx': 'projects/pingoryx/index.html',
 };
 
 const entryPath = path.resolve('.prerender/entry.js');

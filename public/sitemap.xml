@@ -63,4 +63,15 @@
       <image:caption>Accounts, budgets, analytics, transfers, categories and CSV export in KharchFlow</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://hamza-khan-lodhi.vercel.app/projects/pingoryx</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hamza-khan-lodhi.vercel.app/images/projects/pingoryx-desktop.webp</image:loc>
+      <image:title>Pingoryx — uptime and API monitoring SaaS by Hamza Khan Lodhi</image:title>
+      <image:caption>Pingoryx public landing page with the monitor-to-incident flow, built by Hamza Khan Lodhi</image:caption>
+    </image:image>
+  </url>
 </urlset>
