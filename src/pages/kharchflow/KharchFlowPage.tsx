@@ -589,13 +589,27 @@ export default function KharchFlowPage() {
             </a>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap gap-5">
             <a
               href="/projects"
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:underline"
             >
               <ArrowRight className="h-4 w-4 rotate-180" />
               Back to all projects
+            </a>
+            <a
+              href="/projects/pingoryx"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:underline"
+            >
+              Read the Pingoryx case study
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="/skills"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:underline"
+            >
+              Technical skills
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </Section>

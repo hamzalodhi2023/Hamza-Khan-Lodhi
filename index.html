@@ -12,18 +12,6 @@
     />
     <meta name="author" content="Hamza Khan Lodhi" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <script>
-      // The homepage is the only page served at "/". Anything else reaching this
-      // document is a duplicate/fallback URL, so mark it noindex.
-      (function () {
-        if (window.location.pathname !== '/') {
-          var meta = document.createElement('meta');
-          meta.name = 'robots';
-          meta.content = 'noindex, follow';
-          document.head.appendChild(meta);
-        }
-      })();
-    </script>
     <meta name="googlebot" content="index, follow" />
     <meta name="google-site-verification" content="wThLCtsPYG5gdJi_ROhmsNMSmSgzGmFPw8VlSRE0jVY" />
     <link rel="canonical" href="https://hamza-khan-lodhi.vercel.app/" />
@@ -173,11 +161,18 @@
             "Web Development"
           ],
           "knowsLanguage": ["English", "Urdu"],
-          "subjectOf": {
-            "@type": "WebPage",
-            "name": "KharchFlow — Offline-First Expense Tracker",
-            "url": "https://hamza-khan-lodhi.vercel.app/projects/kharchflow"
-          }
+          "subjectOf": [
+            {
+              "@type": "WebPage",
+              "name": "KharchFlow — Offline-First Expense Tracker",
+              "url": "https://hamza-khan-lodhi.vercel.app/projects/kharchflow"
+            },
+            {
+              "@type": "WebPage",
+              "name": "Pingoryx — Uptime and API Monitoring SaaS",
+              "url": "https://hamza-khan-lodhi.vercel.app/projects/pingoryx"
+            }
+          ]
         },
         {
           "@type": "WebSite",

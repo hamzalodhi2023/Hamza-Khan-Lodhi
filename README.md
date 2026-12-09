@@ -68,7 +68,7 @@ The app is built with React 19, TypeScript, Vite, Tailwind CSS v4 and Supabase (
 | Styling | Tailwind CSS 3, PostCSS, Autoprefixer |
 | 3D | Three.js, `@react-three/fiber` |
 | Icons | `lucide-react` |
-| Hosting | Vercel (live site); Netlify config included |
+| Hosting | Vercel (static build from `dist/`) |
 
 ## Getting Started
 
@@ -134,7 +134,6 @@ The production output is written to `dist/`, which is what the live Vercel deplo
 ├── projects/
 │   ├── kharchflow/index.html         # Static case-study entry with its own SEO tags
 │   └── pingoryx/index.html           # Static case-study entry with its own SEO tags
-├── netlify.toml                      # Redirects, caching and security headers
 ├── tailwind.config.js
 ├── vite.config.ts
 └── package.json
@@ -144,12 +143,7 @@ The production output is written to `dist/`, which is what the live Vercel deplo
 
 The live portfolio is deployed on Vercel at [hamza-khan-lodhi.vercel.app](https://hamza-khan-lodhi.vercel.app/), built from this repository with `npm run build` and served from `dist/`.
 
-The repository also ships `netlify.toml` for Netlify-compatible hosting. It defines:
-
-- the `npm run build` command and `dist` publish directory
-- the canonical HTTPS redirect and SPA fallback
-- long-lived caching for hashed assets, plus cache rules for images, PDFs and HTML
-- security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS)
+Vercel serves the static `dist/` output. `vercel.json` defines the clean URL rewrites for every page (`/about` → `/about/index.html`), the redirects from `index.html` variants to the clean URLs, and `trailingSlash: false` so each page has one URL. Unknown paths return a real 404 instead of the homepage.
 
 ## Contact
 
